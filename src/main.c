@@ -6281,7 +6281,9 @@ void se_draw_menu_panel(){
   se_section(ICON_FK_TEXT_HEIGHT " GUI");
   se_text("Language");igSameLine(SE_FIELD_INDENT,0);
   igPushItemWidth(-1);
-  if(igBeginCombo("##Language", se_language_string(gui_state.settings.language), ImGuiComboFlags_HeightLargest)){
+  const char* current_lang_str = se_language_string(gui_state.settings.language);
+  se_cache_glyphs(current_lang_str);
+  if(igBeginCombo("##Language", current_lang_str, ImGuiComboFlags_HeightLargest)){
     int lang_id = 0; 
     for(int lang_id=0;lang_id<SE_MAX_LANG_VALUE;++lang_id){
       const char* lang = se_language_string(lang_id);
